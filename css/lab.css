@@ -1,0 +1,8 @@
+.lab { border-top: 1px solid var(--line); padding: var(--s6) var(--edge) var(--s8); display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s5) var(--s3); overflow: clip; }
+.lab h2 { grid-column: 1 / -1; font-size: var(--fs-mega); line-height: .9; letter-spacing: -.025em; }
+.lab-say { grid-column: 1 / 5; display: grid; gap: var(--s3); align-content: start; } .lab-made { color: var(--taupe); font-size: .95rem; }
+.lab-shot { grid-column: 6 / 13; display: grid; gap: var(--s3); } .lab-shot .phone { width: min(100%, 22rem); }
+/* the screen wakes up: a thin bright line that opens into a picture */
+.lab-shot > * { position: relative; clip-path: inset(calc((1 - var(--on, 1)) * 49.7%) 0); } .lab-shot > *::after { content: ""; position: absolute; inset: 0; background: var(--ivory); opacity: calc((1 - var(--on, 1)) * .9); pointer-events: none; }
+.blank { aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; padding: var(--s4); } .blank .todo { max-width: 24em; }
+@media (max-width: 767px) { .lab { padding-block: var(--s5) var(--s6); gap: var(--s4) 0; } .lab > * { grid-column: 1 / -1 !important; } .lab h2 { font-size: 15.5vw; } }

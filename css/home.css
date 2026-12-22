@@ -1,0 +1,53 @@
+/* Without JavaScript, WebGL or motion, the page is a still picture and words. `.live` switches the scene on. */
+.stage { position: relative; }
+.stage canvas { display: none; }
+.pin { position: relative; min-height: 100svh; overflow: clip; }
+.still { width: 100%; }
+.hero .pin { display: grid; align-items: end; padding: 8rem var(--edge) var(--s5); }
+.hero .still { position: absolute; inset: 0; height: 100%; max-width: none; object-fit: cover; object-position: 72% 50%; }
+.hero h1 { position: relative; font-size: var(--fs-mega); line-height: .92; letter-spacing: -.022em; }
+.hero h1 .ln { display: block; overflow: clip; padding-bottom: .24em; margin-bottom: -.18em; }
+.hero .beat2 { position: relative; font: 400 var(--fs-1)/1 var(--serif); letter-spacing: -.015em; }
+.hero .cue { display: none; }
+.hero h1 .ln > span, .hero h1 .ln > span > span { display: block; }
+/* the scene sinks back into the page instead of ending on an edge */
+.shade { position: absolute; inset: 40% 0 0; pointer-events: none; opacity: 0; background: linear-gradient(transparent, var(--charcoal) 96%); }
+.live.hero { height: 520svh; }
+.live .pin { position: sticky; top: 0; height: 100svh; min-height: 0; padding: 0; display: block; }
+.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .still { display: none; }
+.live h1 { position: absolute; left: var(--edge); bottom: clamp(2.5rem, 7svh, 5rem); }
+.live .beat2 { position: absolute; right: var(--edge); bottom: clamp(3rem, 12svh, 8rem); width: min(44vw, 46rem); opacity: 0; }
+.live .beat2 em { font-style: italic; }
+.live .beat2 .ln { display: block; overflow: clip; overflow-clip-margin: .12em; }
+.live .beat2 .ln > span { display: block; }
+.live .cue { display: flex; align-items: center; gap: .9rem; position: absolute; right: var(--edge); bottom: clamp(2.5rem, 7svh, 5rem); }
+.cue i { display: block; width: 3.4rem; height: 1px; background: var(--line); position: relative; overflow: hidden; }
+.cue i::after { content: ""; position: absolute; inset: 0; background: var(--rust); animation: cue 2.6s var(--out) infinite; }
+@keyframes cue { from { transform: translateX(-100%); } 60%, to { transform: translateX(100%); } }
+.intro { padding: var(--s9) var(--edge); }
+.intro-in { max-width: 21em; font: 400 var(--fs-1)/1.08 var(--serif); letter-spacing: -.012em; margin-left: auto; margin-right: clamp(0rem, 6vw, 8rem); }
+.live-words .intro { height: 300svh; padding-block: 0; }
+.live-words .intro-in { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; max-width: 17em; font-size: clamp(2rem, 1.1rem + 3.9vw, 5.2rem); }
+.live-words .w { color: var(--taupe); opacity: .7; }
+@media (max-width: 767px), (max-aspect-ratio: 1) {
+  .live h1 { bottom: 5.6rem; font-size: clamp(3.3rem, 15.5vw, 7rem); }
+  .live .beat2 { left: var(--edge); right: var(--edge); width: auto; bottom: 5rem; font-size: clamp(2.7rem, 11.5vw, 5rem); }
+  .live .cue { right: auto; left: var(--edge); bottom: 2.4rem; }
+}
+.hero:not(.live) .pin { overflow: visible; } .hero:not(.live) .beat2 { position: absolute; left: var(--edge); right: var(--edge); top: calc(100% + var(--s7)); color: var(--tan); } .hero:not(.live) + .intro { padding-top: calc(var(--s9) + 9rem); }
+/* three ways in: each box looks like a button at rest, and the sun comes up behind the one you choose */
+.three { padding: 0 var(--edge); } .three ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.three a { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .7rem 1rem; height: 100%; padding: 1.7rem 1.8rem 1.9rem; background: radial-gradient(90% 90% at 50% 125%, rgb(217 119 79 / .3), transparent) var(--charcoal-2); border: 1px solid #857869; -webkit-tap-highlight-color: transparent; transition: transform .5s var(--out), border-color .3s; }
+.three a::before, .three a::after { content: ""; position: absolute; z-index: -1; opacity: 0; transition: opacity .45s ease-out; pointer-events: none; }
+.three a::before { inset: 0; background: radial-gradient(130% 150% at 50% 135%, #cf6d45 0, #974830 36%, #783c28 70%, #653524 100%); }
+.three a::after { inset: -1px; z-index: -2; box-shadow: 0 .6rem 3.2rem rgb(217 119 79 / .42), 0 0 .9rem rgb(255 190 130 / .28); }
+.t-n { font: 400 var(--fs-2)/1 var(--serif); letter-spacing: -.01em; } .t-l { grid-column: 1 / -1; color: var(--tan); max-width: 22em; transition: color .3s; }
+.t-go { align-self: center; width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--rust-text); stroke-width: 1.6; transition: transform .5s var(--out), stroke .3s; }
+.three a:is(.lit, .touch, :focus-visible, :active) { border-color: #ffc79a; transform: translateY(-5px); } .three a:is(.lit, .touch, :focus-visible, :active)::before, .three a:is(.lit, .touch, :focus-visible, :active)::after { opacity: 1; } .three a:is(.lit, .touch, :focus-visible, :active) .t-l { color: var(--ivory); } .three a:is(.lit, .touch, :focus-visible, :active) .t-go { stroke: var(--ivory); transform: translateX(.35rem); }
+@media (hover: hover) { .three a:hover { border-color: #ffc79a; transform: translateY(-5px); } .three a:hover::before, .three a:hover::after { opacity: 1; } .three a:hover .t-l { color: var(--ivory); } .three a:hover .t-go { stroke: var(--ivory); transform: translateX(.35rem); } }
+.three a:is(.touch, :active) { transform: translateY(-1px); transition-duration: .12s; } .three a:is(.touch, :active)::before, .three a:is(.touch, :active)::after { transition-duration: .08s; }
+.calm .three a, .calm .three a *, .calm .three a::before, .calm .three a::after { transition: none; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { html:not(.js) .three a, html:not(.js) .three a *, html:not(.js) .three a::before, html:not(.js) .three a::after { transition: none; transform: none !important; } }
+.close { padding: var(--s9) var(--edge) var(--s8); display: grid; gap: var(--s4); } .close h2 { font-size: var(--fs-mega); line-height: .92; letter-spacing: -.022em; max-width: 9em; } .close-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; } .close-serv { color: var(--tan); }
+@media (max-width: 767px) { .three ul { grid-template-columns: 1fr; gap: 1rem; } .three a { padding: 1.3rem 1.3rem 1.4rem; gap: .5rem 1rem; } }
